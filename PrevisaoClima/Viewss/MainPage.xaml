@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodel="clr-namespace:PrevisaoClima.ViewModels"
+             x:Class="PrevisaoClima.Views.MainPage">
+
+    <ContentPage.BindingContext>
+        <viewmodel:MainViewModel />
+    </ContentPage.BindingContext>
+
+    <VerticalStackLayout Padding="20" Spacing="15">
+        <Entry Placeholder="Digite a cidade" Text="{Binding Cidade}" />
+        <Button Text="Buscar" Command="{Binding BuscarCommand}" />
+
+        <CollectionView ItemsSource="{Binding Previsoes}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Padding="10" BorderColor="Gray">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding Dia}" FontAttributes="Bold" />
+                            <Label Text="Máx: {Binding Max}°" />
+                            <Label Text="Mín: {Binding Min}°" />
+                            <Label Text="{Binding Condicao}" />
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout>
+</ContentPage>
